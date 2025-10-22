@@ -1,0 +1,223 @@
+/* ===== ESTILO GLOBAL ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background-color: #f0f4f8;
+}
+
+/* ===== ENCABEZADO ===== */
+header {
+    background-color: #0078D7; /* azul profesional */
+    color: white;
+    padding: 6px 16px;  /* cambias la compactacion de la letras */
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+    width: 35px; /*aqui mides el tamaño del logo*/
+    height: 35px;
+    margin-right: 10px;
+    border-radius: 4px;
+}
+
+.company-name {
+    font-size: 1.3rem; /*aqui cambia tamaño del texto*/
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* ===== CONTENEDOR PRINCIPAL ===== */
+.main-container {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+/* ===== PANEL IZQUIERDO ===== */
+.left-panel {
+    width: 300px;
+    background-color: #ffffff;
+    padding: 15px;
+    overflow-y: auto;
+    border-right: 1px solid #ddd;
+}
+
+.description {
+    margin-bottom: 20px;
+    padding: 12px;
+    background-color: #e9f7fe;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.section-title {
+    border-bottom: 2px solid #0078D7;
+    padding-bottom: 5px;
+    margin-bottom: 10px;
+    color: #0078D7;
+}
+
+/* ===== ITEMS DE SHAPEFILES ===== */
+.shapefile-list {
+    margin-bottom: 20px;
+}
+
+.shapefile-item {
+    padding: 10px;
+    margin-bottom: 8px;
+    background-color: #fdfdfd;
+    border-radius: 6px;
+    cursor: pointer;
+    border-left: 4px solid #0078D7;
+    transition: background 0.2s;
+}
+
+.shapefile-item:hover {
+    background-color: #e3f2fd;
+}
+
+/* ===== GRÁFICA ===== */
+.chart-container {
+    margin-top: 20px;
+    padding: 10px;
+    background-color: #ffffff;
+    border-radius: 6px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+}
+
+/* ===== PANEL DERECHO (MAPA) ===== */
+.right-panel {
+    flex: 1;
+    position: relative;
+    background-color: #eaeef3;
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+}
+
+/* ===== CONTROLES DE MAPA ===== */
+.map-controls,
+.layer-controls {
+    position: absolute;
+    right: 10px;
+    z-index: 1000;
+    background: white;
+    padding: 10px;
+    border-radius: 6px;
+    box-shadow: 0 1px 5px rgba(0,0,0,0.2);
+    width: 240px;
+}
+
+.map-controls {
+    top: 10px;
+}
+
+.layer-controls {
+    top: 70px;
+}
+
+.layer-item {
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+}
+
+.layer-item input {
+    margin-right: 8px;
+}
+
+.layer-item input {
+    margin-right: 8px;
+}
+
+/* Ajustar tamaño del texto de las listas */
+.shapefile-item strong {
+    font-size: 0.9rem;
+    color: #333;
+}
+
+.shapefile-item small {
+    font-size: 0.75rem;
+    color: #666;
+}
+
+.layer-item label {
+    font-size: 0.85rem;
+    color: #333;
+}
+
+/* ===== VARIABLES DE COLOR PARA CAPAS ===== */
+:root {
+    /* Complementarios - Azules */
+    --color-area_vichon: #1f77b4;
+    --color-vias: #ff7f0e;
+    --color-calles_vichon: #ff7f0e;
+    --color-calles_santa_rita: #ff7f0e;
+    --color-calles_tucllo: #ff7f0e;
+    
+    /* Recursos Hídricos - Verde agua */
+    --color-unidad_hidrografica: #17becf;
+    
+    /* Infraestructura - Rojos/Naranjas */
+    --color-captacion_bocatomas: #d62728;
+    --color-linea_riego: #e377c2;
+    --color-otros_infraestructura: #ff9896;
+    
+    /* Topografía - Marrones */
+    --color-curvas_nivel_mayor: #8c564b;
+    --color-curvas_nivel_menor: #c49c94;
+    
+    /* Geología - Grises/Morados */
+    --color-geologia_local: #9467bd;
+    --color-geomorfologia: #c5b0d5;
+    --color-geodinamica: #dbdb8d;
+    
+    /* Aforador - Amarillo */
+    --color-aforador: #ffff00;
+    
+    /* Parcelas estiajes - Verdes */
+    --color-parcelas_Vichon: #2ca02c;
+    --color-parcelas_mayo: #98df8a;
+    --color-parcelas_junio: #d62728;
+    --color-parcelas_julio: #ff9896;
+    --color-parcelas_agosto: #9467bd;
+    --color-parcelas_setiembre: #c5b0d5;
+    --color-parcelas_octubre: #8c564b;
+    
+    /* Agua potable - Azules claros */
+    --color-agua_potable_cultural: #aec7e8;
+    --color-agua_potable_habaspampa: #aec7e8;
+    --color-agua_potable_huari: #aec7e8;
+    --color-agua_potable_quishuar: #aec7e8;
+    --color-agua_potable_santa_rita: #aec7e8;
+    --color-agua_potable_utrilla: #aec7e8;
+    
+    /* Parcelas regantes - Verdes variados */
+    --color-parcelas_regantes_rayarangra: #2ca02c;
+    --color-parcelas_regantes_machgu: #98df8a;
+    --color-parcelas_regantes_pacsha2: #ff7f0e;
+    --color-parcelas_regantes_yuracpuquio: #d62728;
+    --color-parcelas_regantes_chaupimonte: #9467bd;
+    
+    /* Capas nacionales - Colores distintivos */
+    --color-anps: #ff0000;
+    --color-acr: #00ff00;
+    --color-acp: #0000ff;
+    --color-comunidades: #ff00ff;
+    
+    /* Color por defecto */
+    --color-default: #0078D7;
+}
